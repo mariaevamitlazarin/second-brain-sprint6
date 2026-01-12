@@ -1,0 +1,21 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: second-brain-sprint6-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: secondbrain
+      POSTGRES_PASSWORD: secondbrain
+      POSTGRES_DB: secondbrain_sprint6
+    ports:
+      - "5433:5432"
+    volumes:
+      - second_brain_sprint6_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U secondbrain -d secondbrain_sprint6"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  second_brain_sprint6_pgdata:

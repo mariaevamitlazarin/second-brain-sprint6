@@ -1,0 +1,867 @@
+:root {
+  --bg: #171927;
+  --panel: #202437;
+  --panel-soft: #272c44;
+  --text: #f7f8ff;
+  --muted: #b7bdd0;
+  --line: rgba(255, 255, 255, 0.12);
+  --green: #8df08f;
+  --yellow: #f8e26c;
+  --purple: #885bd6;
+  --teal: #2ebcb6;
+  --blue: #467cd9;
+  --magenta: #d463e6;
+  --coral: #f89570;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top left, rgba(136, 91, 214, 0.26), transparent 30%), var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button, input { font: inherit; }
+
+button {
+  border: 0;
+  background: linear-gradient(135deg, var(--green), #bfe081);
+  color: #111421;
+  padding: 12px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  padding: 13px 14px;
+  outline: none;
+}
+
+input::placeholder { color: rgba(247, 248, 255, 0.52); }
+
+.pageShell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 64px;
+}
+
+.heroCard, .panel {
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.025));
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.28);
+  border-radius: 28px;
+}
+
+.heroCard {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 34px;
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  color: var(--green);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+h1 { max-width: 900px; margin: 0; font-size: clamp(34px, 5vw, 58px); line-height: 1.02; }
+h2 { margin: 0 0 8px; font-size: 24px; }
+h3 { margin: 18px 0 8px; font-size: 16px; }
+
+.heroText, .muted { color: var(--muted); }
+.heroText { max-width: 760px; font-size: 18px; line-height: 1.6; }
+
+.statusPill {
+  flex: 0 0 auto;
+  background: rgba(141, 240, 143, 0.14);
+  color: var(--green);
+  border: 1px solid rgba(141, 240, 143, 0.4);
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+.grid { display: grid; gap: 22px; margin-bottom: 22px; }
+.twoColumns { grid-template-columns: 1fr 1fr; }
+
+.panel { padding: 26px; }
+.panelHeader { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+
+.fileDrop {
+  display: block;
+  border: 1px dashed rgba(141, 240, 143, 0.55);
+  background: rgba(141, 240, 143, 0.06);
+  border-radius: 20px;
+  padding: 28px;
+  margin: 18px 0;
+  cursor: pointer;
+  text-align: center;
+  font-weight: 800;
+}
+
+.fileDrop input { display: none; }
+.formRow, .searchRow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.searchRow { grid-template-columns: 1fr auto; margin-top: 16px; }
+.message { color: var(--green); font-weight: 700; }
+
+.graphStats { display: flex; gap: 10px; margin: 16px 0; }
+.graphStats span {
+  background: rgba(255,255,255,0.08);
+  border-radius: 999px;
+  padding: 7px 12px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.graphPreview {
+  position: relative;
+  min-height: 340px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  overflow: hidden;
+  background: radial-gradient(circle at center, rgba(136, 91, 214, 0.25), transparent 38%), rgba(255, 255, 255, 0.04);
+}
+
+.graphPreview:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 38px 38px;
+  opacity: 0.25;
+}
+
+.miniNode {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--teal);
+  box-shadow: 0 0 22px rgba(46,188,182,0.9);
+  z-index: 2;
+}
+
+.miniNode span {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 110px;
+  text-align: center;
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.miniNode.brain { width: 34px; height: 34px; background: var(--magenta); box-shadow: 0 0 40px rgba(212, 99, 230, 0.8); }
+.miniNode.area { background: var(--purple); }
+.miniNode.subject { background: var(--blue); }
+.miniNode.document { background: var(--yellow); }
+.miniNode.entity { background: var(--green); }
+
+.documentGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin-top: 16px; }
+.documentCard, .resultCard, .answerBox {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.045);
+  padding: 18px;
+}
+
+.documentTop { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.documentCard p, .resultCard p, .answerBox p { color: var(--muted); line-height: 1.55; white-space: pre-wrap; }
+
+.status { border-radius: 999px; padding: 5px 9px; font-size: 12px; font-weight: 800; background: rgba(255,255,255,0.1); }
+.status.processed { background: rgba(141, 240, 143, 0.18); color: var(--green); }
+.status.duplicate { background: rgba(248, 149, 112, 0.18); color: var(--coral); }
+.status.failed { background: rgba(212, 99, 230, 0.18); color: var(--magenta); }
+
+.metaLine { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.metaLine span, .resultCard small, .answerBox small {
+  display: inline-block;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 5px 8px;
+  border-radius: 999px;
+  margin: 2px;
+}
+
+.resultsList { margin-top: 16px; display: grid; gap: 12px; }
+
+@media (max-width: 900px) {
+  .twoColumns { grid-template-columns: 1fr; }
+  .heroCard { flex-direction: column; }
+  .formRow, .searchRow { grid-template-columns: 1fr; }
+}
+
+/* Sprint 4 graph panel hotfix: full-width, collapsible graph with visible edges */
+.brainPanelWide {
+  margin-bottom: 22px;
+  overflow: hidden;
+}
+
+.graphHeader {
+  align-items: center;
+}
+
+.graphActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.secondaryButton {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.brainSummaryPanel {
+  min-height: 100%;
+}
+
+.stackedStats {
+  flex-wrap: wrap;
+}
+
+.graphStage {
+  position: relative;
+  height: min(72vh, 760px);
+  min-height: 560px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at center, rgba(212, 99, 230, 0.18), transparent 22%),
+    radial-gradient(circle at 30% 25%, rgba(70, 124, 217, 0.16), transparent 24%),
+    radial-gradient(circle at 75% 75%, rgba(46, 188, 182, 0.14), transparent 26%),
+    rgba(255, 255, 255, 0.035);
+}
+
+.graphStage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 42px 42px;
+  opacity: 0.22;
+}
+
+.graphLines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.graphEdge {
+  stroke: rgba(255, 255, 255, 0.24);
+  stroke-width: 0.14;
+  vector-effect: non-scaling-stroke;
+}
+
+.graphEdge.has-area,
+.graphEdge.has-subject {
+  stroke: rgba(248, 226, 108, 0.54);
+  stroke-width: 0.19;
+}
+
+.graphEdge.contains-document {
+  stroke: rgba(70, 124, 217, 0.42);
+}
+
+.graphEdge.mentions {
+  stroke: rgba(141, 240, 143, 0.34);
+}
+
+.graphEdge.duplicate-of {
+  stroke: rgba(248, 149, 112, 0.7);
+  stroke-dasharray: 4 3;
+}
+
+.graphNode {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  background: var(--teal);
+  box-shadow: 0 0 18px rgba(46,188,182,0.8);
+  border: 1px solid rgba(255,255,255,0.58);
+}
+
+.graphNode span {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+  max-width: 220px;
+  min-width: 90px;
+  color: var(--text);
+  text-align: center;
+  line-height: 1.25;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 5px 7px;
+  border-radius: 999px;
+  background: rgba(23, 25, 39, 0.78);
+  border: 1px solid rgba(255,255,255,0.11);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  backdrop-filter: blur(8px);
+}
+
+.graphNode.labelHover span {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+}
+
+.graphNode.labelHover:hover span {
+  opacity: 1;
+}
+
+.graphNode.brain {
+  width: 36px;
+  height: 36px;
+  background: var(--magenta);
+  box-shadow: 0 0 44px rgba(212, 99, 230, 0.9);
+}
+
+.graphNode.area {
+  width: 26px;
+  height: 26px;
+  background: var(--purple);
+  box-shadow: 0 0 30px rgba(136,91,214,0.82);
+}
+
+.graphNode.subject {
+  width: 21px;
+  height: 21px;
+  background: var(--blue);
+  box-shadow: 0 0 24px rgba(70,124,217,0.78);
+}
+
+.graphNode.document {
+  width: 15px;
+  height: 15px;
+  background: var(--yellow);
+  box-shadow: 0 0 22px rgba(248,226,108,0.72);
+}
+
+.graphNode.entity {
+  width: 12px;
+  height: 12px;
+  background: var(--green);
+  box-shadow: 0 0 18px rgba(141,240,143,0.72);
+}
+
+.graphNode.default {
+  background: var(--coral);
+}
+
+.graphLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.graphLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.055);
+  border: 1px solid var(--line);
+}
+
+.legendDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  display: inline-block;
+  background: var(--teal);
+}
+
+.legendDot.brain { background: var(--magenta); }
+.legendDot.area { background: var(--purple); }
+.legendDot.subject { background: var(--blue); }
+.legendDot.document { background: var(--yellow); }
+.legendDot.entity { background: var(--green); }
+
+@media (max-width: 900px) {
+  .graphHeader {
+    align-items: flex-start;
+  }
+
+  .graphActions {
+    justify-content: flex-start;
+  }
+
+  .graphStage {
+    height: 560px;
+    min-height: 520px;
+  }
+
+  .graphNode.labelAlways span {
+    max-width: 150px;
+  }
+}
+
+/* Sprint 5: Cytoscape.js professional brain graph */
+.brainLaunchPanel {
+  background:
+    radial-gradient(circle at 14% 20%, rgba(81, 230, 151, 0.12), transparent 26%),
+    radial-gradient(circle at 86% 30%, rgba(212, 99, 230, 0.12), transparent 30%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.025));
+}
+
+.brainLaunchGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.brainLaunchCard {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.045);
+  padding: 22px;
+}
+
+.brainLaunchCard strong {
+  display: block;
+  font-size: 36px;
+  line-height: 1;
+  color: var(--green);
+}
+
+.brainLaunchCard span {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+}
+
+.openBrainButton,
+.linkButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border-radius: 999px;
+  font-weight: 900;
+  padding: 12px 18px;
+}
+
+.openBrainButton {
+  color: #111421;
+  background: linear-gradient(135deg, var(--yellow), var(--green));
+}
+
+.brainPageShell {
+  width: min(1680px, calc(100% - 28px));
+  margin: 0 auto;
+  padding: 24px 0 36px;
+}
+
+.brainWorkspace {
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) minmax(520px, 1fr) minmax(260px, 340px);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.brainSidebar,
+.nodeDetails {
+  min-height: calc(100vh - 48px);
+  overflow: auto;
+}
+
+.brainGraphSurface {
+  min-height: calc(100vh - 48px);
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.brainGraphHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.brainGraphHeader h1 {
+  font-size: clamp(32px, 4vw, 54px);
+}
+
+.cyGraph {
+  position: relative;
+  flex: 1;
+  min-height: 680px;
+  border-radius: 26px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at center, rgba(212, 99, 230, 0.20), transparent 22%),
+    radial-gradient(circle at 25% 20%, rgba(70, 124, 217, 0.16), transparent 24%),
+    radial-gradient(circle at 80% 75%, rgba(46, 188, 182, 0.14), transparent 26%),
+    rgba(255, 255, 255, 0.035);
+}
+
+.cyGraph::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 42px 42px;
+  opacity: 0.2;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.brainControlGroup {
+  margin: 20px 0;
+}
+
+.controlLabel {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.typeFilterGrid,
+.layoutGrid,
+.brainActions {
+  display: grid;
+  gap: 9px;
+}
+
+.typeFilterGrid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.layoutGrid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.brainActions {
+  grid-template-columns: 1fr 1fr;
+  margin: 18px 0;
+}
+
+.typeFilter,
+.selectedButton {
+  border: 1px solid var(--line);
+}
+
+.typeFilter {
+  background: rgba(255,255,255,0.055);
+  color: var(--muted);
+  padding: 10px 11px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  text-transform: capitalize;
+}
+
+.typeFilter i {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.typeFilter.active {
+  background: rgba(81,230,151,0.13);
+  color: var(--text);
+  border-color: rgba(81,230,151,0.36);
+}
+
+.selectedButton {
+  background: rgba(81,230,151,0.16);
+  border-color: rgba(81,230,151,0.42);
+  color: var(--green);
+}
+
+.linkButton {
+  color: var(--text);
+}
+
+.detailsTable {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.detailsTable div {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255,255,255,0.045);
+  padding: 12px;
+}
+
+.detailsTable span {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+.detailsTable strong {
+  display: block;
+  color: var(--text);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1200px) {
+  .brainWorkspace {
+    grid-template-columns: 280px 1fr;
+  }
+
+  .nodeDetails {
+    grid-column: 1 / -1;
+    min-height: auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .brainLaunchGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .brainWorkspace {
+    grid-template-columns: 1fr;
+  }
+
+  .brainSidebar,
+  .nodeDetails,
+  .brainGraphSurface {
+    min-height: auto;
+  }
+
+  .cyGraph {
+    min-height: 560px;
+  }
+
+  .brainGraphHeader {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 560px) {
+  .brainLaunchGrid,
+  .typeFilterGrid,
+  .layoutGrid,
+  .brainActions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sprint 6: document detail and knowledge management */
+.cardLink {
+  display: inline-flex;
+  margin-top: 14px;
+  color: #111421;
+  background: linear-gradient(135deg, var(--yellow), var(--green));
+  text-decoration: none;
+  border-radius: 999px;
+  font-weight: 900;
+  padding: 9px 13px;
+}
+
+.documentDetailShell {
+  width: min(1440px, calc(100% - 32px));
+}
+
+.documentHero h1 {
+  font-size: clamp(30px, 4vw, 48px);
+  overflow-wrap: anywhere;
+}
+
+.detailGridTop {
+  align-items: start;
+}
+
+.curationPanel textarea,
+textarea {
+  width: 100%;
+  min-height: 86px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  padding: 13px 14px;
+  outline: none;
+  resize: vertical;
+  font: inherit;
+  margin-top: 12px;
+}
+
+.largeTextarea {
+  min-height: 140px;
+}
+
+.buttonRow {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.detailsTable {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.detailsTable div {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px;
+  background: rgba(255,255,255,0.045);
+}
+
+.detailsTable span {
+  color: var(--muted);
+  font-weight: 800;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.detailsTable strong {
+  overflow-wrap: anywhere;
+}
+
+.entityCloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.entityCloud span {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  border: 1px solid rgba(81,230,151,0.26);
+  background: rgba(81,230,151,0.08);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 8px 11px;
+  font-weight: 800;
+}
+
+.entityCloud small {
+  color: var(--green);
+}
+
+.relatedList,
+.timeline {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.chunkGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+  max-height: 720px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.chunkCard,
+.timelineItem {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(255,255,255,0.045);
+  padding: 16px;
+}
+
+.chunkCard p,
+.timelineItem p {
+  color: var(--muted);
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.chunkCard small,
+.timelineItem small {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.textPreview {
+  max-height: 720px;
+  overflow: auto;
+  white-space: pre-wrap;
+  line-height: 1.55;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(0,0,0,0.2);
+  padding: 18px;
+}
+
+@media (max-width: 900px) {
+  .detailsTable div {
+    grid-template-columns: 1fr;
+  }
+
+  .chunkGrid {
+    grid-template-columns: 1fr;
+  }
+}
